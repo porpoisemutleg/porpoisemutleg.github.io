@@ -23,7 +23,7 @@ canvas{display:block;width:100%;aspect-ratio:3/2;background:#fff;border:3px soli
 #inks button{width:2.2rem;height:2.2rem;border-radius:50%;border:2px solid var(--ink)}
 #inks button[aria-pressed="true"]{outline:4px solid var(--pop)}
 #post>img,#post>video,#post>audio,#post>.empty{margin:1rem 0}
-button{font-family:'Times New Roman',Times,serif}
+button{font-family:'arial',Times,serif}
 textarea{width:100%;font:inherit;padding:.5rem;border-radius:.5rem}
 #send{font:inherit;font-weight:700;background:var(--sun);color:#19244e;border:3px solid #102c3a;border-radius:2rem;padding:.3rem 1.5rem;cursor:pointer}
 </style>
@@ -63,6 +63,9 @@ const posts = [
     media: [''] },
   { topic: 'diving', title: 'A day in the water', text: `Write about it here.`,
     media: [''] }
+  { topic: 'media', title: 'chainsawmanChainsaw Man – The Movie: Reze Arc', text: `I watched this movie with my friends, Liam, Krishin and Marie. I enjoyed it; it was very fast-paced and full of action. I was told that there was supposedly this spectacular pool scene; that particular scene was not that special, to be honest. It didn't even reach the top five best scenes in the movie, from my analysis.`,
+    media: ['media/pool_scene.png']
+  }
 ];
 function make(tag, text) { const e = document.createElement(tag); if (text) e.textContent = text; return e; }
 function player(src) {
