@@ -32,7 +32,7 @@ textarea{width:100%;font:inherit;padding:.5rem;border-radius:.5rem}
 <main>
 <h1>Hunter’s corner</h1>
 <p>Things I like and things I make.</p>
-<h2>Posts</h2>
+<h2>Topics</h2>
 <div class="grid" id="list"></div>
 <article id="post" hidden></article>
 <h2>Doodle wall</h2>
@@ -45,14 +45,16 @@ textarea{width:100%;font:inherit;padding:.5rem;border-radius:.5rem}
 <p id="sent" role="status"></p>
 </main>
 <script>
-// WRITE YOUR POSTS HERE. Put files in a folder called media.
-// id: short, unique, no spaces. media: any mix of photos, mp4 and mp3 files.
+// YOUR TOPICS. Each one gets its own page. 'page-id': 'Name shown'
+const topics = { drawing: 'My drawings', spire: 'Slay the Spire', diving: 'Diving' };
+
+// YOUR POSTS. topic must match a page-id above. Put files in a folder called media.
 const posts = [
-  { id: 'diving', title: 'A day in the water', text: 'Write your post here.',
-    media: [''] },   // e.g. ['media/dive.jpg', 'media/clip.mp4']
-  { id: 'deck', title: 'My latest deck', text: 'Write your post here.',
+  { topic: 'drawing', title: 'My first drawing', text: `Write about it here.`,
+    media: [''] },   // e.g. ['media/sketch.jpg']
+  { topic: 'spire', title: 'My best run', text: `Write about it here.`,
     media: [''] },
-  { id: 'glove', title: 'The gesture glove', text: 'Write your post here.',
+  { topic: 'diving', title: 'A day in the water', text: `Write about it here.`,
     media: [''] }
 ];
 function make(tag, text) { const e = document.createElement(tag); if (text) e.textContent = text; return e; }
@@ -64,19 +66,22 @@ function player(src) {
   return e;
 }
 const list = document.getElementById('list'), page = document.getElementById('post');
-posts.forEach(p => {
-  const fig = make('figure'), h = make('h3'), link = make('a', p.title);
-  link.href = '#' + p.id; link.style.color = 'inherit';
-  h.append(link); fig.append(player(p.media[0]), h); list.append(fig);
-});
+for (const [id, name] of Object.entries(topics)) {
+  const fig = make('figure'), h = make('h3'), link = make('a', name);
+  link.href = '#' + id; link.style.color = 'inherit';
+  h.append(link); fig.append(h); list.append(fig);
+}
 function route() {
-  const p = posts.find(p => '#' + p.id === location.hash);
-  list.hidden = !!p; page.hidden = !p;
+  const id = location.hash.slice(1), name = Object.hasOwn(topics, id) ? topics[id] : null;
+  list.hidden = !!name; page.hidden = !name;
   page.replaceChildren();   // also stops any playing video or sound
-  if (!p) return;
-  const back = make('a', 'Back to all posts'); back.href = '#'; back.style.color = 'inherit';
-  const body = make('p', p.text); body.style.whiteSpace = 'pre-line';
-  page.append(back, make('h3', p.title), body, ...p.media.map(player));
+  if (!name) return;
+  const back = make('a', 'Back to all topics'); back.href = '#'; back.style.color = 'inherit';
+  page.append(back, make('h2', name));
+  posts.filter(p => p.topic === id).forEach(p => {
+    const body = make('p', p.text); body.style.whiteSpace = 'pre-line';
+    page.append(make('h3', p.title), body, ...p.media.map(player));
+  });
   page.scrollIntoView();
 }
 addEventListener('hashchange', route); route();
