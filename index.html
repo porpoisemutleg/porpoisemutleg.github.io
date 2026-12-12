@@ -2,73 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hunter Pirret</title>
-<meta name="claude:search" content="A personal website starter with short posts about hobbies and things made. Visitors filter the posts by topic and draw on a shared doodle wall. River-inspired colors with a wavy header, like a simple blog or portfolio.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Literata:wght@400&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunter’s corner</title>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eef4f1;--ink:#12302f;--river:#1d6b6a;--on:#f4faf8;--buoy:#b8431b;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f2224;--ink:#dcebe7;--river:#1b4f52;--on:#f0f8f6;--buoy:#ff9a6b}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f2224;--ink:#dcebe7;--river:#1b4f52;--on:#f0f8f6;--buoy:#ff9a6b}
+:root{color-scheme:light;--bg:#cfeee8;--card:#fff;--ink:#102c3a;--pop:#ff6b4a;--sun:#ffd23f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c2430;--card:#143746;--ink:#e6f6f3}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 Literata,Georgia,serif}
-h1,h2,button{font-family:'Bricolage Grotesque',system-ui,sans-serif}
-header{background:var(--river);color:var(--on);padding:3rem 1.25rem 0}
-.w{max-width:40rem;margin:auto}
-h1{font-size:clamp(3rem,13vw,5.5rem);line-height:.95;margin:0 0 1rem}
-svg{display:block;width:100%;height:48px;fill:var(--bg)}
-main,footer{padding:1.5rem 1.25rem}
-nav{display:flex;flex-wrap:wrap;gap:.5rem}
-button{font-size:1rem;background:none;color:var(--ink);border:2px solid var(--ink);border-radius:2rem;padding:.3rem .9rem;cursor:pointer}
-button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-article{padding:1.5rem 0;border-bottom:2px dashed var(--river)}
-h2{margin:0;font-size:1.6rem;line-height:1.2}
-small{color:var(--buoy);font-size:.95rem}
-a{color:inherit}
-canvas{display:block;width:100%;aspect-ratio:3/2;background:#fff;border:2px solid var(--river);border-radius:.75rem;touch-action:none;cursor:crosshair}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Nunito,system-ui,sans-serif}
+main{max-width:56rem;margin:auto;padding:1rem}
+h1,h2,h3{font-family:'Shantell Sans',cursive;line-height:1.2}
+h1{font-size:clamp(2.5rem,10vw,4.5rem);margin:1rem 0 0}
+h2{margin-top:2.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
+figure{margin:0;background:var(--card);border:3px solid var(--ink);border-radius:1rem;padding:.75rem;box-shadow:6px 6px 0 var(--pop)}
+img,video{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:.5rem}
+audio{width:100%}
+.empty{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;border:3px dashed var(--pop);border-radius:.5rem;padding:1rem}
+canvas{display:block;width:100%;aspect-ratio:3/2;background:#fff;border:3px solid var(--ink);border-radius:1rem;touch-action:none;cursor:crosshair}
 #inks{display:flex;gap:.5rem;margin:.75rem 0}
-#inks button{width:2.2rem;height:2.2rem;padding:0}
-#inks button[aria-pressed="true"]{outline:3px solid var(--buoy);outline-offset:2px}
+#inks button{width:2.2rem;height:2.2rem;border-radius:50%;border:2px solid var(--ink)}
+#inks button[aria-pressed="true"]{outline:4px solid var(--pop)}
+#post>img,#post>video,#post>audio,#post>.empty{margin:1rem 0}
+textarea{width:100%;font:inherit;padding:.5rem;border-radius:.5rem}
+#send{font:inherit;font-weight:700;background:var(--sun);color:#102c3a;border:3px solid #102c3a;border-radius:2rem;padding:.3rem 1.5rem;cursor:pointer}
 </style>
 </head>
 <body>
-<header><div class="w">
-<h1>Hunter Pirret</h1>
-<p>Things I like and things I make. I grew up on the Ngunguru River and studied mechatronics engineering.</p>
-</div></header>
-<svg viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true" style="background:var(--river)"><path d="M0 24Q50 0 100 24T200 24T300 24T400 24V48H0Z"/></svg>
-<main class="w">
-<nav id="nav" aria-label="Filter posts by topic"></nav>
-<div id="posts"></div>
-<section aria-labelledby="wall">
-<h2 id="wall" style="margin-top:2rem">Doodle wall</h2>
+<main>
+<h1>Hunter’s corner</h1>
+<p>Things I like and things I make.</p>
+<h2>Posts</h2>
+<div class="grid" id="list"></div>
+<article id="post" hidden></article>
+<h2>Doodle wall</h2>
 <p id="status" role="status">Loading the wall…</p>
 <canvas id="c" width="600" height="400" aria-label="Shared drawing area"></canvas>
 <div id="inks"></div>
-</section>
+<h2>Leave a message</h2>
+<textarea id="msg" maxlength="1000" rows="4" aria-label="Your message"></textarea>
+<button id="send">Send</button>
+<p id="sent" role="status"></p>
 </main>
-<footer class="w">Say hello: <a href="mailto:you@example.com">you@example.com</a></footer>
 <script>
-// EDIT HERE: one line per post: [topic, title, text]
+// WRITE YOUR POSTS HERE. Put files in a folder called media.
+// id: short, unique, no spaces. media: any mix of photos, mp4 and mp3 files.
 const posts = [
- ["In the water","Snorkelling and freediving","Add a favourite spot, a photo, and what you saw there."],
- ["Cards and games","Building an aristocrats deck","Which commander you chose, how it plays, and what you’d swap."],
- ["Writing","A fantasy novel in progress","It follows Noram. Add a short teaser, keeping spoilers to yourself."],
- ["Running","From marathon to half marathons","Your latest race, how it felt, and what’s next."],
- ["Cards and games","Slay the Spire II","Your favourite run so far."],
- ["Making","A gesture-sensing glove","An ESP32 glove with custom flex sensors and a web interface."]
+  { id: 'diving', title: 'A day in the water', text: 'Write your post here.',
+    media: [''] },   // e.g. ['media/dive.jpg', 'media/clip.mp4']
+  { id: 'deck', title: 'My latest deck', text: 'Write your post here.',
+    media: [''] },
+  { id: 'glove', title: 'The gesture glove', text: 'Write your post here.',
+    media: [''] }
 ];
-const nav=document.getElementById('nav'), box=document.getElementById('posts');
-function show(t){
-  box.replaceChildren(...posts.filter(p=>t==='All'||p[0]===t).map(p=>{
-    const a=document.createElement('article');
-    [['small',p[0]],['h2',p[1]],['p',p[2]]].forEach(([tag,text])=>{const e=document.createElement(tag);e.textContent=text;a.append(e)});
-    return a;
-  }));
-  [...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===t));
+function make(tag, text) { const e = document.createElement(tag); if (text) e.textContent = text; return e; }
+function player(src) {
+  if (!src) { const d = make('div', 'Your photo, video or sound goes here'); d.className = 'empty'; return d; }
+  const tag = /\.mp4$/i.test(src) ? 'video' : /\.mp3$/i.test(src) ? 'audio' : 'img';
+  const e = make(tag); e.src = src;
+  if (tag === 'img') e.alt = ''; else { e.controls = true; e.preload = 'metadata'; e.setAttribute('playsinline', ''); }
+  return e;
 }
-['All',...new Set(posts.map(p=>p[0]))].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(t);nav.append(b)});
-show('All');
+const list = document.getElementById('list'), page = document.getElementById('post');
+posts.forEach(p => {
+  const fig = make('figure'), h = make('h3'), link = make('a', p.title);
+  link.href = '#' + p.id; link.style.color = 'inherit';
+  h.append(link); fig.append(player(p.media[0]), h); list.append(fig);
+});
+function route() {
+  const p = posts.find(p => '#' + p.id === location.hash);
+  list.hidden = !!p; page.hidden = !p;
+  page.replaceChildren();   // also stops any playing video or sound
+  if (!p) return;
+  const back = make('a', 'Back to all posts'); back.href = '#'; back.style.color = 'inherit';
+  const body = make('p', p.text); body.style.whiteSpace = 'pre-line';
+  page.append(back, make('h3', p.title), body, ...p.media.map(player));
+  page.scrollIntoView();
+}
+addEventListener('hashchange', route); route();
 
 (()=>{
   const c=document.getElementById('c'), g=c.getContext('2d'), status=document.getElementById('status'), inks=document.getElementById('inks');
@@ -108,6 +119,20 @@ show('All');
     }catch(e){status.textContent='That line didn\u2019t save ('+e.message+').'}
   };
 })();
+
+document.getElementById('send').onclick = async () => {
+  const msg = document.getElementById('msg'), sent = document.getElementById('sent');
+  if (!msg.value.trim()) return;
+  try {
+    const r = await fetch('https://dnbqefxawdeeenqcukdr.supabase.co/rest/v1/feedback', {
+      method: 'POST',
+      headers: { apikey: 'sb_publishable_1jI-WeEC0wgyMNBGxB9gWw_wUBkdAWu', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: msg.value.trim() })
+    });
+    if (!r.ok) throw new Error(r.status);
+    msg.value = ''; sent.textContent = 'Sent, thank you!';
+  } catch (e) { sent.textContent = 'That didn’t send (' + e.message + ').'; }
+};
 </script>
 </body>
 </html>
