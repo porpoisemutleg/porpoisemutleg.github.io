@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hunter’s corner</title>
-<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#cfeee8;--card:#fff;--ink:#102c3a;--pop:#ff6b4a;--sun:#ffd23f}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c2430;--card:#143746;--ink:#e6f6f3}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Nunito,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 'Times New Roman',Times,serif}
 main{max-width:56rem;margin:auto;padding:1rem}
-h1,h2,h3{font-family:'times new roman',cursive;line-height:1.2}
+h1,h2,h3{font-family:'Times New Roman',Times,serif;line-height:1.2}
 h1{font-size:clamp(2.5rem,10vw,4.5rem);margin:1rem 0 0}
 h2{margin-top:2.5rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
@@ -24,6 +23,7 @@ canvas{display:block;width:100%;aspect-ratio:3/2;background:#fff;border:3px soli
 #inks button{width:2.2rem;height:2.2rem;border-radius:50%;border:2px solid var(--ink)}
 #inks button[aria-pressed="true"]{outline:4px solid var(--pop)}
 #post>img,#post>video,#post>audio,#post>.empty{margin:1rem 0}
+button{font-family:'Times New Roman',Times,serif}
 textarea{width:100%;font:inherit;padding:.5rem;border-radius:.5rem}
 #send{font:inherit;font-weight:700;background:var(--sun);color:#102c3a;border:3px solid #102c3a;border-radius:2rem;padding:.3rem 1.5rem;cursor:pointer}
 </style>
@@ -31,7 +31,14 @@ textarea{width:100%;font:inherit;padding:.5rem;border-radius:.5rem}
 <body>
 <main>
 <h1>Hunter’s corner</h1>
-<p>Things I like and things I make.</p>
+<p>Hi, I’m Hunter Pirret. This is where I wish to share things that are important to me. I wish to share:</p>
+<ul>
+<li>my drawings</li>
+<li>my journey playing Slay the Spire and Magic: The Gathering</li>
+<li>games I’ve made with friends at game jams</li>
+<li>media that I enjoy</li>
+</ul>
+<p>Have a look, leave a doodle on the wall and tell me what you think.</p>
 <h2>Topics</h2>
 <div class="grid" id="list"></div>
 <article id="post" hidden></article>
@@ -46,7 +53,7 @@ textarea{width:100%;font:inherit;padding:.5rem;border-radius:.5rem}
 </main>
 <script>
 // YOUR TOPICS. Each one gets its own page. 'page-id': 'Name shown'
-const topics = { drawing: 'My drawings', spire: 'Slay the Spire', diving: 'Diving' };
+const topics = { drawing: 'My drawings', spire: 'Slay the Spire', mtg: 'Magic: The Gathering', jams: 'Game jam games', media: 'Media I enjoy', diving: 'Diving' };
 
 // YOUR POSTS. topic must match a page-id above. Put files in a folder called media.
 const posts = [
