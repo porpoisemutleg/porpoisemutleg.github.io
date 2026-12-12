@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hunter Pirret</title>
+<meta name="claude:search" content="A personal website starter with short posts about hobbies and things made. Visitors filter the posts by topic and draw on a shared doodle wall. River-inspired colors with a wavy header, like a simple blog or portfolio.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Literata:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef4f1;--ink:#12302f;--river:#1d6b6a;--on:#f4faf8;--buoy:#b8431b;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f2224;--ink:#dcebe7;--river:#1b4f52;--on:#f0f8f6;--buoy:#ff9a6b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f2224;--ink:#dcebe7;--river:#1b4f52;--on:#f0f8f6;--buoy:#ff9a6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 Literata,Georgia,serif}
+h1,h2,button{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+header{background:var(--river);color:var(--on);padding:3rem 1.25rem 0}
+.w{max-width:40rem;margin:auto}
+h1{font-size:clamp(3rem,13vw,5.5rem);line-height:.95;margin:0 0 1rem}
+svg{display:block;width:100%;height:48px;fill:var(--bg)}
+main,footer{padding:1.5rem 1.25rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font-size:1rem;background:none;color:var(--ink);border:2px solid var(--ink);border-radius:2rem;padding:.3rem .9rem;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+article{padding:1.5rem 0;border-bottom:2px dashed var(--river)}
+h2{margin:0;font-size:1.6rem;line-height:1.2}
+small{color:var(--buoy);font-size:.95rem}
+a{color:inherit}
+canvas{display:block;width:100%;aspect-ratio:3/2;background:#fff;border:2px solid var(--river);border-radius:.75rem;touch-action:none;cursor:crosshair}
+#inks{display:flex;gap:.5rem;margin:.75rem 0}
+#inks button{width:2.2rem;height:2.2rem;padding:0}
+#inks button[aria-pressed="true"]{outline:3px solid var(--buoy);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Hunter Pirret</h1>
+<p>Things I like and things I make. I grew up on the Ngunguru River and studied mechatronics engineering.</p>
+</div></header>
+<svg viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true" style="background:var(--river)"><path d="M0 24Q50 0 100 24T200 24T300 24T400 24V48H0Z"/></svg>
+<main class="w">
+<nav id="nav" aria-label="Filter posts by topic"></nav>
+<div id="posts"></div>
+<section aria-labelledby="wall">
+<h2 id="wall" style="margin-top:2rem">Doodle wall</h2>
+<p id="status" role="status">Loading the wall…</p>
+<canvas id="c" width="600" height="400" aria-label="Shared drawing area"></canvas>
+<div id="inks"></div>
+</section>
+</main>
+<footer class="w">Say hello: <a href="mailto:you@example.com">you@example.com</a></footer>
+<script>
+// EDIT HERE: one line per post: [topic, title, text]
+const posts = [
+ ["In the water","Snorkelling and freediving","Add a favourite spot, a photo, and what you saw there."],
+ ["Cards and games","Building an aristocrats deck","Which commander you chose, how it plays, and what you’d swap."],
+ ["Writing","A fantasy novel in progress","It follows Noram. Add a short teaser, keeping spoilers to yourself."],
+ ["Running","From marathon to half marathons","Your latest race, how it felt, and what’s next."],
+ ["Cards and games","Slay the Spire II","Your favourite run so far."],
+ ["Making","A gesture-sensing glove","An ESP32 glove with custom flex sensors and a web interface."]
+];
+const nav=document.getElementById('nav'), box=document.getElementById('posts');
+function show(t){
+  box.replaceChildren(...posts.filter(p=>t==='All'||p[0]===t).map(p=>{
+    const a=document.createElement('article');
+    [['small',p[0]],['h2',p[1]],['p',p[2]]].forEach(([tag,text])=>{const e=document.createElement(tag);e.textContent=text;a.append(e)});
+    return a;
+  }));
+  [...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===t));
+}
+['All',...new Set(posts.map(p=>p[0]))].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(t);nav.append(b)});
+show('All');
+
+(()=>{
+  const c=document.getElementById('c'), g=c.getContext('2d'), status=document.getElementById('status'), inks=document.getElementById('inks');
+  const URL_='https://dnbqefxawdeeenqcukdr.supabase.co/rest/v1/strokes';
+  const KEY='sb_publishable_1jI-WeEC0wgyMNBGxB9gWw_wUBkdAWu'; // publishable key, safe in a web page with row level security on
+  let ink='#12302f', line=null, saved=[];
+  const paint=s=>{
+    const p=s.p; if(!Array.isArray(p))return;
+    g.strokeStyle=s.c;g.lineWidth=4;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(p[0],p[1]);
+    for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);
+    g.stroke();
+  };
+  const redraw=()=>{g.clearRect(0,0,600,400);saved.forEach(paint);if(line)paint(line)};
+  async function load(){
+    try{
+      const r=await fetch(URL_+'?select=c,p&order=id.desc&limit=1000',{headers:{apikey:KEY}});
+      if(!r.ok)throw new Error(r.status);
+      saved=(await r.json()).reverse();redraw();status.textContent='Draw something. Everyone who visits can see it.';
+    }catch(e){status.textContent='The wall couldn\u2019t load ('+e.message+').'}
+  }
+  load(); setInterval(()=>{if(!document.hidden&&!line)load()},10000);
+  [['Black','#12302f'],['Teal','#1d6b6a'],['Orange','#b8431b'],['Yellow','#e8b100']].forEach(([name,col],i)=>{
+    const b=document.createElement('button');b.style.background=col;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',i===0);
+    b.onclick=()=>{ink=col;[...inks.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+    inks.append(b);
+  });
+  const at=e=>{const r=c.getBoundingClientRect();return[Math.round((e.clientX-r.left)*600/r.width),Math.round((e.clientY-r.top)*400/r.height)]};
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);line={c:ink,p:at(e)};redraw()};
+  c.onpointermove=e=>{if(line&&line.p.length<1000){line.p.push(...at(e));redraw()}};
+  c.onpointerup=c.onpointercancel=async()=>{
+    if(!line)return;
+    const s=line;line=null;
+    saved.push(s);redraw();
+    try{
+      const r=await fetch(URL_,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(s)});
+      if(!r.ok)throw new Error(r.status);
+    }catch(e){status.textContent='That line didn\u2019t save ('+e.message+').'}
+  };
+})();
+</script>
+</body>
+</html>
